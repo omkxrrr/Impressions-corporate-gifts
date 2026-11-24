@@ -18,7 +18,7 @@ const Cart = () => {
         </p>
         <Link 
           to="/shop" 
-          className="bg-blue-600 text-white font-medium px-8 py-3 rounded-md hover:bg-blue-700 transition shadow-sm"
+          className="bg-[#942024] hover:bg-[#7a181c] text-white font-medium px-8 py-3 rounded-xl transition-all shadow-md hover:shadow-lg uppercase tracking-wider text-xs font-bold"
         >
           Continue Shopping
         </Link>
@@ -119,9 +119,9 @@ const Cart = () => {
               
               <Link 
                 to="/checkout" 
-                className="w-full flex items-center justify-center bg-primary text-white font-bold py-3 px-4 rounded-md hover:bg-primary-hover transition shadow-sm"
+                className="w-full flex items-center justify-center bg-[#942024] hover:bg-[#7a181c] text-white font-bold py-3.5 px-4 rounded-xl transition-all shadow-md hover:shadow-lg uppercase tracking-wider text-xs"
               >
-                Proceed to Checkout <ArrowRight className="ml-2 w-5 h-5" />
+                Proceed to Checkout <ArrowRight className="ml-2 w-4 h-4" />
               </Link>
 
               <div className="mt-4 text-center">
