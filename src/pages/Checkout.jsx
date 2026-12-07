@@ -176,15 +176,15 @@ const Checkout = () => {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-gray-200">
+              <div className="pt-4 border-t border-sky-100">
                 <button 
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-[#942024] hover:bg-[#7a181c] text-white font-bold py-4 px-4 rounded-xl transition-all shadow-md hover:shadow-xl text-sm uppercase tracking-wider disabled:opacity-70 cursor-pointer"
+                  className="w-full bg-[#0072B6] hover:bg-[#005691] text-white font-bold py-4 px-4 rounded-full transition-all shadow-md hover:shadow-xl text-sm uppercase tracking-wider disabled:opacity-70 cursor-pointer"
                 >
                   {isSubmitting ? 'Processing Quotation Request...' : 'Submit Order Quotation Request'}
                 </button>
-                <p className="text-center text-xs text-gray-500 mt-4">Our corporate team will dispatch your customized volume quote via WhatsApp and Email.</p>
+                <p className="text-center text-xs text-slate-500 mt-4">Our corporate team will dispatch your customized volume quote via WhatsApp and Email.</p>
               </div>
 
             </form>

@@ -8,30 +8,43 @@ export default {
     extend: {
       colors: {
         primary: {
-          light: '#e5c07b',
-          DEFAULT: '#cb9834', // Momentz Gold
-          dark: '#aa7c11',
-          hover: '#b5852a',
+          light: '#38BDF8',
+          DEFAULT: '#0072B6', // Impressions Brand Blue
+          dark: '#005691',
+          hover: '#0284C7',
+        },
+        accent: {
+          light: '#38BDF8',
+          soft: '#0284C7',
+          DEFAULT: '#0072B6',
+          dark: '#0A3D62',
+          hover: '#0284C7',
+        },
+        navy: {
+          DEFAULT: '#0A1E36',
+          accent: '#0A2540',
         },
         dark: {
-          DEFAULT: '#0F1115', // Rich Executive Charcoal
-          surface: '#151821',
-          card: '#1A1E29',
-          border: '#262C3A',
+          DEFAULT: '#313131',
+          surface: '#222222',
+          card: '#0A1E36',
+          border: '#E2E8F0',
         },
-        gold: {
-          50: '#FCF9EE',
-          100: '#F7F1D5',
-          200: '#EEDDA9',
-          300: '#E4C778',
-          400: '#DAB34D',
-          500: '#CB9834',
-          600: '#AA7C11',
+        lavender: {
+          50: '#F4F9FD',
+          100: '#EFF6FC',
+          200: '#E1EFFA',
+        },
+        blush: {
+          50: '#EEF5FB',
+          100: '#E2EEF7',
         }
       },
       fontFamily: {
-        serif: ['"Playfair Display"', 'serif'],
-        sans: ['Inter', 'sans-serif'],
+        display: ['"Outfit"', 'sans-serif'],
+        poppins: ['"Poppins"', 'sans-serif'],
+        serif: ['"Outfit"', 'sans-serif'],
+        sans: ['"Nunito"', 'sans-serif'],
       }
     },
   },

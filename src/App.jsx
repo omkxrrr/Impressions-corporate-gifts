@@ -22,6 +22,7 @@ import AdminLogin from './pages/admin/AdminLogin';
 import AdminSettings from './pages/admin/AdminSettings';
 import AdminRoute from './components/AdminRoute';
 import MetaPixelTracker from './components/MetaPixelTracker';
+import FloatingConcierge from './components/FloatingConcierge';
 
 function App() {
   return (
@@ -82,6 +83,7 @@ function App() {
               </Routes>
             </main>
             <Footer />
+            <FloatingConcierge />
           </div>
         } />
       </Routes>

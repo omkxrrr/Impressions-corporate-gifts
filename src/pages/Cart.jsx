@@ -8,33 +8,33 @@ const Cart = () => {
 
   if (cart.length === 0) {
     return (
-      <div className="min-h-[70vh] flex flex-col items-center justify-center px-4 py-16 bg-gray-50">
-        <div className="bg-white p-8 rounded-full shadow-sm mb-6">
-          <ShoppingBag className="w-16 h-16 text-gray-300" />
+      <div className="min-h-[70vh] flex flex-col items-center justify-center px-4 py-16 bg-[#F4F9FD]">
+        <div className="bg-white p-8 rounded-full shadow-sm mb-6 border border-sky-100">
+          <ShoppingBag className="w-16 h-16 text-sky-300" />
         </div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">Your cart is empty</h2>
-        <p className="text-gray-500 mb-8 text-center max-w-md">
-          Looks like you haven't added anything to your cart yet. Let's get you back to shopping.
+        <h2 className="text-2xl font-display font-extrabold text-[#0072B6] mb-2">Your inquiry cart is empty</h2>
+        <p className="text-slate-500 mb-8 text-center max-w-md">
+          Looks like you haven&apos;t added any corporate gifts yet. Explore our catalog to shortlist items for bulk pricing.
         </p>
         <Link 
           to="/shop" 
-          className="bg-[#942024] hover:bg-[#7a181c] text-white font-medium px-8 py-3 rounded-xl transition-all shadow-md hover:shadow-lg uppercase tracking-wider text-xs font-bold"
+          className="bg-[#0072B6] hover:bg-[#0072B6] text-white px-8 py-3 rounded-full transition-all shadow-md hover:shadow-lg uppercase tracking-wider text-xs font-bold"
         >
-          Continue Shopping
+          Browse Catalog
         </Link>
       </div>
     );
   }
 
   return (
-    <div className="bg-gray-50 min-h-screen py-10">
+    <div className="bg-[#F4F9FD] min-h-screen py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-8">Shopping Cart</h1>
+        <h1 className="text-3xl font-display font-extrabold text-[#0072B6] mb-8">Inquiry Cart</h1>
 
         <div className="flex flex-col lg:flex-row gap-8">
           <div className="lg:w-2/3">
-            <div className="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
-              <div className="hidden sm:grid grid-cols-12 gap-4 p-4 border-b border-gray-200 bg-gray-50 text-sm font-medium text-gray-500">
+            <div className="bg-white rounded-2xl shadow-sm border border-sky-100 overflow-hidden">
+              <div className="hidden sm:grid grid-cols-12 gap-4 p-4 border-b border-sky-100 bg-[#E1EFFA]/60 text-xs font-bold uppercase tracking-wider text-[#0072B6]">
                 <div className="col-span-8">Product</div>
                 <div className="col-span-4 text-center">Quantity</div>
               </div>
@@ -119,13 +119,13 @@ const Cart = () => {
               
               <Link 
                 to="/checkout" 
-                className="w-full flex items-center justify-center bg-[#942024] hover:bg-[#7a181c] text-white font-bold py-3.5 px-4 rounded-xl transition-all shadow-md hover:shadow-lg uppercase tracking-wider text-xs"
+                className="w-full flex items-center justify-center bg-[#0072B6] hover:bg-[#005691] text-white font-bold py-3.5 px-4 rounded-full transition-all shadow-md hover:shadow-lg uppercase tracking-wider text-xs"
               >
-                Proceed to Checkout <ArrowRight className="ml-2 w-4 h-4" />
+                Proceed to Quote Request <ArrowRight className="ml-2 w-4 h-4" />
               </Link>
 
               <div className="mt-4 text-center">
-                <Link to="/shop" className="text-sm text-primary hover:underline">
+                <Link to="/shop" className="text-sm text-[#0072B6] font-semibold hover:underline">
                   or Continue Browsing
                 </Link>
               </div>

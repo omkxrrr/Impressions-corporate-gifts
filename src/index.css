@@ -3,7 +3,167 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    @apply text-gray-800 antialiased bg-gray-50;
+    @apply text-slate-700 antialiased bg-white font-sans;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes floatSlowReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinSlowReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(0, 114, 182, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 14px rgba(0, 114, 182, 0);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes tabFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes popCheck {
+  0% {
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@layer utilities {
+  .animate-float-slow {
+    animation: floatSlow 5.5s ease-in-out infinite;
+  }
+  .animate-float-delayed {
+    animation: floatSlowReverse 6.2s ease-in-out 0.9s infinite;
+  }
+  .animate-float-gentle {
+    animation: floatSlow 7s ease-in-out 1.6s infinite;
+  }
+  .animate-spin-slow {
+    animation: spinSlow 36s linear infinite;
+  }
+  .animate-spin-slow-reverse {
+    animation: spinSlowReverse 48s linear infinite;
+  }
+  .animate-pulse-soft {
+    animation: pulseSoft 2.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  .animate-hero-up {
+    animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-tab-in {
+    animation: tabFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-pop {
+    animation: popCheck 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    transform: translateX(-160%) skewX(-20deg);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  .btn-shine:hover::after {
+    transform: translateX(280%) skewX(-20deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-float-gentle,
+  .animate-spin-slow,
+  .animate-spin-slow-reverse,
+  .animate-pulse-soft,
+  .animate-hero-up,
+  .animate-tab-in,
+  .animate-pop {
+    animation: none !important;
+  }
+  .btn-shine::after {
+    display: none !important;
   }
 }

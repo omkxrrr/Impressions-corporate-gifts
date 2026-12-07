@@ -12,16 +12,16 @@ const CLOUD_JSON_URL = `${SUPABASE_URL}/storage/v1/object/public/products/banner
 export const DEFAULT_BANNERS = [
   {
     id: 'diwali-special',
-    pillText: 'Diwali 2026 • Festive Corporate Desk',
-    pillType: 'festive',
-    titlePrefix: 'Grand Festive Curation &',
-    titleHighlight: 'Diwali Gift Suites',
-    description: 'Illuminate corporate relationships with bespoke Diwali gift hampers, luxury dry fruit & gourmet assortments, personalized brassware, and authorized global brand gifting customized with your corporate logo.',
-    ctaText: 'Explore Diwali Hampers',
-    ctaLink: '/shop',
-    secondaryCtaText: 'Request Diwali Proposal',
-    enquiryTopic: 'Diwali 2026 Corporate Festive Gifting Suites',
-    bannerImg: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?q=80&w=2040&auto=format&fit=crop',
+    pillText: 'Authorized Corporate Apparel',
+    pillType: 'brand',
+    titlePrefix: 'Executive Apparel &',
+    titleHighlight: 'Custom Logo Embroidery',
+    description: 'Authorized corporate wear from Puma, Adidas, Rare Rabbit, Arrow & Jack & Jones with precision Pantone-matched logo embroidery.',
+    ctaText: 'Explore Apparel',
+    ctaLink: '/shop?subcatalog=t-shirts',
+    secondaryCtaText: 'Request Proposal',
+    enquiryTopic: 'Executive Branded Corporate Apparel',
+    bannerImg: '/images/banners/hero-corporate-apparel.png',
     isActive: true,
     highlights: [
       { value: '4,000+', label: 'Pin Codes' },
@@ -31,16 +31,16 @@ export const DEFAULT_BANNERS = [
   },
   {
     id: 'corporate-legacies',
-    pillText: 'The Gold Standard in Corporate Gifting',
+    pillText: 'Onboarding & Executive Suites',
     pillType: 'standard',
-    titlePrefix: 'Architecting Lasting',
-    titleHighlight: 'Corporate Legacies',
-    description: 'Curated luxury apparel, bespoke leathercraft, and authorized global brand gifting suites tailored for India\'s foremost corporate leaders and delegations.',
+    titlePrefix: 'Curated Corporate',
+    titleHighlight: 'Welcome Gift Kits',
+    description: 'Combine insulated flasks, minimalist watches, backpacks & custom polos inside branded rigid presentation boxes.',
     ctaText: 'Explore Catalog',
     ctaLink: '/shop',
     secondaryCtaText: 'Request Proposal',
-    enquiryTopic: 'Executive Corporate Gifting Proposal',
-    bannerImg: 'https://images.unsplash.com/photo-1607344645866-009c320c5ab8?q=80&w=2070&auto=format&fit=crop',
+    enquiryTopic: 'Employee Welcome & Onboarding Gift Kits',
+    bannerImg: '/images/banners/hero-welcome-kits.png',
     isActive: true,
     highlights: [
       { value: '500+', label: 'Enterprise Clients' },
@@ -50,16 +50,16 @@ export const DEFAULT_BANNERS = [
   },
   {
     id: 'brand-apparel',
-    pillText: 'Authorized Distribution Partner',
-    pillType: 'brand',
-    titlePrefix: 'Executive Athleisure &',
-    titleHighlight: 'Brand Collections',
-    description: 'Authorized corporate apparel from Puma, Adidas, Reebok, Rare Rabbit, and Jack & Jones with precision Pantone-matched logo embroidery for delegations and corporate teams.',
-    ctaText: 'View Brand Apparel',
+    pillText: 'Festive & Client Gifting Desk',
+    pillType: 'festive',
+    titlePrefix: 'Bespoke Gift',
+    titleHighlight: 'Suites & Hampers',
+    description: 'Elevate Diwali, annual galas, and CXO milestones with custom satin-ribbon hampers and branded luxury merchandise.',
+    ctaText: 'Explore Hampers',
     ctaLink: '/shop',
     secondaryCtaText: 'Volume Rate Card',
-    enquiryTopic: 'Authorized Corporate Apparel Inquiry',
-    bannerImg: 'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=2070&auto=format&fit=crop',
+    enquiryTopic: 'Festive Hampers & Client Appreciation Inquiry',
+    bannerImg: '/images/banners/hero-festive-hampers.png',
     isActive: true,
     highlights: [
       { value: '10+', label: 'Global Brands' },
@@ -68,6 +68,37 @@ export const DEFAULT_BANNERS = [
     ]
   }
 ];
+
+/**
+ * Replace any legacy/broken external stock URLs or previous plain stock defaults with bespoke custom banners.
+ */
+const sanitizeBannerImages = (banners) => {
+  if (!Array.isArray(banners)) return DEFAULT_BANNERS;
+  const legacyImages = new Set([
+    '/images/festive-hamper.jpg',
+    '/images/corporate-kit.jpg',
+    '/images/brand-collection.jpg',
+    '/images/pink-ribbon-gift.jpg',
+    '/images/hero-welcome-desk.jpg',
+    '/images/confetti-gifts.jpg',
+    '/images/hero-gift-box.jpg',
+    '/images/apparel-showcase.jpg'
+  ]);
+  return banners.map((b, idx) => {
+    const fallbackImg =
+      DEFAULT_BANNERS[idx % DEFAULT_BANNERS.length]?.bannerImg ||
+      '/images/banners/hero-corporate-apparel.png';
+    const img = b?.bannerImg || '';
+    if (
+      !img ||
+      img.includes('unsplash.com') ||
+      legacyImages.has(img)
+    ) {
+      return { ...b, bannerImg: fallbackImg };
+    }
+    return b;
+  });
+};
 
 /**
  * Ultra-HD Image Optimizer using High-Fidelity HTML5 Canvas.
@@ -208,9 +239,10 @@ export const getHeroBanners = async () => {
 
       // If cloud has newer data than local, update local
       if (Array.isArray(cloudBanners) && cloudBanners.length > 0 && cloudTs > localTs) {
-        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(cloudBanners));
+        const cleaned = sanitizeBannerImages(cloudBanners);
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(cleaned));
         localStorage.setItem(LOCAL_STORAGE_TS_KEY, String(cloudTs));
-        return cloudBanners;
+        return cleaned;
       }
 
       // If local is newer than cloud, sync local up to cloud
@@ -223,7 +255,7 @@ export const getHeroBanners = async () => {
   }
 
   if (localData) {
-    return localData;
+    return sanitizeBannerImages(localData);
   }
 
   return DEFAULT_BANNERS;

@@ -7,16 +7,16 @@ const Wishlist = () => {
 
   if (wishlist.length === 0) {
     return (
-      <div className="bg-gray-50 min-h-[70vh] flex flex-col items-center justify-center py-16 px-4">
-        <div className="bg-white p-10 rounded-xl shadow-sm text-center max-w-md w-full border border-gray-100">
-          <Heart className="w-20 h-20 text-gray-300 mx-auto mb-6" />
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Your wishlist is empty</h2>
-          <p className="text-gray-500 mb-8">Save products you love for later.</p>
+      <div className="bg-[#F4F9FD] min-h-[70vh] flex flex-col items-center justify-center py-16 px-4">
+        <div className="bg-white p-10 rounded-3xl shadow-sm text-center max-w-md w-full border border-sky-100">
+          <Heart className="w-20 h-20 text-sky-200 mx-auto mb-6" />
+          <h2 className="text-2xl font-display font-extrabold text-[#0072B6] mb-2">Your shortlist is empty</h2>
+          <p className="text-slate-500 mb-8">Save corporate gift styles you want to review later.</p>
           <Link 
             to="/shop" 
-            className="inline-block bg-primary text-white font-medium py-3 px-8 rounded-md hover:bg-primary-hover transition shadow-sm"
+            className="inline-block bg-[#0072B6] hover:bg-[#0072B6] text-white font-bold text-xs uppercase tracking-wider py-3.5 px-8 rounded-full transition shadow-sm"
           >
-            Explore Products
+            Explore Catalog
           </Link>
         </div>
       </div>
@@ -24,12 +24,12 @@ const Wishlist = () => {
   }
 
   return (
-    <div className="bg-gray-50 min-h-screen py-10">
+    <div className="bg-[#F4F9FD] min-h-screen py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">My Wishlist</h1>
-        <p className="text-gray-600 mb-8">{wishlist.length} {wishlist.length === 1 ? 'item' : 'items'} saved</p>
+        <h1 className="text-3xl font-display font-extrabold text-[#0072B6] mb-2">My Shortlist</h1>
+        <p className="text-slate-600 mb-8">{wishlist.length} {wishlist.length === 1 ? 'item' : 'items'} saved</p>
         
-        <div className="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden">
+        <div className="bg-white rounded-2xl shadow-sm border border-sky-100 overflow-hidden">
           <ul className="divide-y divide-gray-200">
             {wishlist.map(item => (
               <li key={item.id} className="p-6 flex flex-col sm:flex-row items-center sm:items-start gap-6 hover:bg-gray-50 transition-colors">

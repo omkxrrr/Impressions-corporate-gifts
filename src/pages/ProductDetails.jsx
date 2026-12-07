@@ -128,7 +128,7 @@ const ProductDetails = () => {
                   const brand = detectBrand(product);
                   if (!brand || brand === 'Unbranded' || brand === 'Corporate Collection') return null;
                   return (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark text-amber-300 text-xs font-bold tracking-wider uppercase border border-primary/30 shadow-xs">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E1EFFA] text-[#0072B6] text-xs font-bold tracking-wider uppercase border border-sky-200 shadow-2xs">
                       <BrandLogo brand={brand} size="xs" />
                       <span>{brand}</span>
                     </span>
@@ -137,26 +137,26 @@ const ProductDetails = () => {
               </div>
               <button 
                 onClick={(e) => { e.preventDefault(); toggleWishlist(product); }}
-                className="p-2 bg-gray-50 rounded-full hover:bg-gray-100 transition-colors cursor-pointer"
+                className="p-2 bg-[#F4F9FD] rounded-full hover:bg-[#EFF6FC] transition-colors cursor-pointer"
                 title="Toggle Wishlist"
               >
-                <Heart className={`w-6 h-6 transition-colors ${isInWishlist(product.id) ? 'fill-red-500 text-red-500' : 'text-gray-400 hover:text-red-500'}`} />
+                <Heart className={`w-6 h-6 transition-colors ${isInWishlist(product.id) ? 'fill-[#0072B6] text-[#0072B6]' : 'text-gray-400 hover:text-[#0072B6]'}`} />
               </button>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">{product.name}</h1>
+            <h1 className="text-3xl sm:text-4xl font-display font-extrabold text-[#0072B6] mb-5">{product.name}</h1>
 
-            <p className="text-gray-600 text-base leading-relaxed mb-8">
+            <p className="text-slate-600 text-base leading-relaxed mb-8">
               {product.description}
             </p>
 
             {/* Price Block with B2B Volume Pricing Callout */}
-            <div className="mb-8 p-5 rounded-2xl bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/25">
+            <div className="mb-8 p-5 rounded-2xl bg-gradient-to-r from-[#E1EFFA] via-[#F4F9FD] to-[#EFF6FC] border border-sky-200/80">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-900 border border-amber-500/30 inline-flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+                <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full bg-[#0072B6] text-white inline-flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] animate-pulse"></span>
                   Corporate B2B Catalog
                 </span>
-                <span className="text-xs text-gray-500 font-medium">Indicative MRP / Reference</span>
+                <span className="text-xs text-slate-500 font-semibold">Indicative MRP (Exc. Tax)</span>
               </div>
 
               <div className="my-2.5">
@@ -173,12 +173,12 @@ const ProductDetails = () => {
                   if (product.salePrice) {
                     return (
                       <div className="flex items-center gap-3">
-                        <span className="text-3xl sm:text-4xl font-bold text-gray-900">₹{parseFloat(product.salePrice).toLocaleString('en-IN')}</span>
+                        <span className="text-3xl sm:text-4xl font-extrabold text-slate-900">₹{parseFloat(product.salePrice).toLocaleString('en-IN')}</span>
                         {effectivePrice && (
-                          <span className="text-xl text-gray-400 line-through">₹{parseFloat(effectivePrice).toLocaleString('en-IN')}</span>
+                          <span className="text-xl text-slate-400 line-through">₹{parseFloat(effectivePrice).toLocaleString('en-IN')}</span>
                         )}
                         {effectivePrice && (
-                          <span className="text-xs font-bold text-green-700 bg-green-100 px-2.5 py-1 rounded-full">
+                          <span className="text-xs font-bold text-[#0072B6] bg-sky-100 px-2.5 py-1 rounded-full">
                             {Math.round(((effectivePrice - product.salePrice) / effectivePrice) * 100)}% OFF
                           </span>
                         )}
@@ -188,41 +188,41 @@ const ProductDetails = () => {
                   if (effectivePrice) {
                     return (
                       <div className="flex items-baseline gap-2">
-                        <span className="text-3xl sm:text-4xl font-bold text-gray-900">₹{parseFloat(effectivePrice).toLocaleString('en-IN')}</span>
-                        <span className="text-xs text-gray-500 font-medium">/ unit baseline MRP</span>
+                        <span className="text-3xl sm:text-4xl font-extrabold text-slate-900">₹{parseFloat(effectivePrice).toLocaleString('en-IN')}</span>
+                        <span className="text-xs text-slate-500 font-medium">/ unit baseline MRP</span>
                       </div>
                     );
                   }
-                  return <div className="text-2xl font-bold text-primary">Price on Request</div>;
+                  return <div className="text-2xl font-bold text-[#0072B6]">Price on Request</div>;
                 })()}
               </div>
 
               {/* Volume Request Notice */}
-              <div className="pt-3 border-t border-amber-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-gray-700">
-                <div className="flex items-center gap-2 font-semibold text-amber-950">
-                  <Sparkles className="w-4 h-4 text-primary shrink-0" />
-                  <span>Request for best price on quantity (Tiered Bulk Rates)</span>
+              <div className="pt-3 border-t border-sky-200/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-700">
+                <div className="flex items-center gap-2 font-bold text-[#0072B6]">
+                  <Sparkles className="w-4 h-4 text-[#0072B6] shrink-0" />
+                  <span>Bulk Discount Available (Tiered Corporate Rates)</span>
                 </div>
-                <span className="text-[11px] text-gray-500 font-medium">Bulk discounts for 25, 50, 100, 500+ pcs</span>
+                <span className="text-[11px] text-slate-500 font-medium">Custom rates for 25, 50, 100, 500+ pcs</span>
               </div>
             </div>
 
             {/* Quantity Selector with Quick Bulk Presets */}
             <div className="mb-8">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-semibold text-gray-800">Estimated Quantity</span>
-                <span className="text-xs text-primary font-medium">Bulk tiers available</span>
+                <span className="text-sm font-bold text-slate-800">Estimated Quantity</span>
+                <span className="text-xs text-[#0072B6] font-bold">Bulk tiers available</span>
               </div>
               <div className="flex flex-wrap items-center gap-3">
-                <div className="flex items-center border border-gray-300 rounded-lg w-32 bg-white">
+                <div className="flex items-center border border-sky-200 rounded-xl w-32 bg-white">
                   <button 
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                    className="px-3 py-2 text-gray-600 hover:bg-gray-100 rounded-l-lg w-1/3 transition"
+                    className="px-3 py-2 text-slate-600 hover:bg-[#F4F9FD] rounded-l-xl w-1/3 transition cursor-pointer"
                   >-</button>
-                  <span className="flex-1 text-center font-bold border-x border-gray-300 py-2 text-sm">{quantity}</span>
+                  <span className="flex-1 text-center font-bold border-x border-sky-100 py-2 text-sm">{quantity}</span>
                   <button 
                     onClick={() => setQuantity(quantity + 1)}
-                    className="px-3 py-2 text-gray-600 hover:bg-gray-100 rounded-r-lg w-1/3 transition"
+                    className="px-3 py-2 text-slate-600 hover:bg-[#F4F9FD] rounded-r-xl w-1/3 transition cursor-pointer"
                   >+</button>
                 </div>
 
@@ -233,7 +233,7 @@ const ProductDetails = () => {
                       key={tier}
                       type="button"
                       onClick={() => setQuantity(tier)}
-                      className={`text-xs font-semibold px-3 py-2 rounded-lg border transition-all ${quantity === tier ? 'bg-dark text-amber-300 border-dark shadow-xs' : 'bg-gray-50 text-gray-700 border-gray-200 hover:border-primary/60 hover:bg-white'}`}
+                      className={`text-xs font-bold px-3.5 py-2 rounded-full border transition-all cursor-pointer ${quantity === tier ? 'bg-[#0072B6] text-white border-[#0072B6] shadow-xs' : 'bg-[#F4F9FD] text-slate-700 border-sky-100 hover:border-[#0072B6]/60 hover:bg-white'}`}
                     >
                       {tier} pcs
                     </button>
@@ -245,15 +245,15 @@ const ProductDetails = () => {
             <div className="flex flex-col sm:flex-row gap-4 mb-10">
               <button 
                 onClick={handleAddToCart}
-                className="flex-1 bg-white border-2 border-primary text-primary font-bold py-3 px-8 rounded-md hover:bg-gray-50 transition"
+                className="flex-1 bg-white border-2 border-[#0072B6] text-[#0072B6] font-bold py-3.5 px-8 rounded-full hover:bg-[#F4F9FD] transition cursor-pointer uppercase tracking-wider text-xs"
               >
-                Add to Enquiry
+                Add to Inquiry Cart
               </button>
               <button 
                 onClick={handleBuyNow}
-                className="flex-1 bg-primary border-2 border-primary text-white font-bold py-3 px-8 rounded-md hover:bg-primary-hover transition shadow-md"
+                className="flex-1 bg-[#0072B6] border-2 border-[#0072B6] text-white font-bold py-3.5 px-8 rounded-full hover:bg-[#005691] transition shadow-md cursor-pointer uppercase tracking-wider text-xs"
               >
-                Request Quote
+                Request Instant Quote
               </button>
             </div>
 
