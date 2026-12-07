@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin, Send, MessageCircle, Clock, Sparkles } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, MessageCircle, Clock, Sparkles, Instagram } from 'lucide-react';
 import { trackLead, trackContact } from '../utils/metaPixel';
 
 const Contact = () => {
@@ -87,6 +87,27 @@ const Contact = () => {
                     </a>
                     <span className="text-[11px] text-sky-200/70">
                       Response within 2 business hours
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-start">
+                  <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/20 text-[#38BDF8] flex items-center justify-center shrink-0 mr-4">
+                    <Instagram className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-sm text-white mb-0.5">Instagram Showcase</h3>
+                    <a
+                      href="https://www.instagram.com/impressions_corp_gifts?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw=="
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => trackContact('Contact Page Instagram', 'Contact')}
+                      className="text-xs text-sky-100/90 hover:text-[#38BDF8] transition-colors block"
+                    >
+                      @impressions_corp_gifts
+                    </a>
+                    <span className="text-[11px] text-sky-200/70">
+                      Latest custom kits &amp; branding reels
                     </span>
                   </div>
                 </div>

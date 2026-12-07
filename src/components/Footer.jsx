@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Mail, MessageCircle, MapPin, Clock } from 'lucide-react';
+import { Mail, MessageCircle, MapPin, Clock, Instagram } from 'lucide-react';
 import { trackContact } from '../utils/metaPixel';
 
 const Footer = () => {
@@ -13,9 +13,19 @@ const Footer = () => {
             <Link to="/" className="inline-block mb-4 bg-white/95 px-4 py-2 rounded-xl">
               <img src="/logo-cropped.png" alt="Impressions Corporate Gifts" className="h-11 sm:h-12 w-auto object-contain" />
             </Link>
-            <p className="text-white/90 text-[14px] leading-relaxed max-w-md font-normal">
+            <p className="text-white/90 text-[14px] leading-relaxed max-w-md font-normal mb-5">
               Impressions Corporate Gifts helps Indian enterprises build meaningful brand connections with authorized retail apparel, custom-branded hampers, and pan-India doorstep fulfillment.
             </p>
+            <a
+              href="https://www.instagram.com/impressions_corp_gifts?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw=="
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => trackContact('Footer Instagram Pill', 'Footer')}
+              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 hover:bg-[#0072B6] border border-white/15 text-white text-[13px] font-semibold transition-all duration-300 hover:-translate-y-0.5"
+            >
+              <Instagram className="w-4 h-4 text-[#38BDF8]" />
+              <span>Follow @impressions_corp_gifts</span>
+            </a>
           </div>
 
           {/* Right Wrapper (54%) */}
@@ -87,6 +97,18 @@ const Footer = () => {
                 <div className="flex items-start gap-2.5">
                   <Clock className="w-[18px] h-[18px] text-[#38BDF8] shrink-0 mt-0.5" />
                   <span>Mon – Sat: 9:30 AM – 7:00 PM IST</span>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <Instagram className="w-[18px] h-[18px] text-[#38BDF8] shrink-0 mt-0.5" />
+                  <a
+                    href="https://www.instagram.com/impressions_corp_gifts?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw=="
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => trackContact('Footer Instagram Link', 'Footer')}
+                    className="hover:text-[#38BDF8] transition-colors"
+                  >
+                    @impressions_corp_gifts (Instagram)
+                  </a>
                 </div>
               </div>
             </div>

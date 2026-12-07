@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Home, Package, Layers, MessageCircle, Phone, Calendar, ChevronUp } from 'lucide-react';
+import { Home, Package, Layers, MessageCircle, Phone, Calendar, ChevronUp, Instagram } from 'lucide-react';
 import { trackContact } from '../utils/metaPixel';
 
 /**
@@ -30,8 +30,19 @@ const FloatingConcierge = () => {
         <span>Request Bulk Quote</span>
       </a>
 
-      {/* Desktop & Mobile Bottom-Right Floating WhatsApp + Scroll-to-Top Stack */}
+      {/* Desktop & Mobile Bottom-Right Floating Instagram + WhatsApp + Scroll-to-Top Stack */}
       <div className="fixed right-4 bottom-20 md:bottom-5 z-40 flex flex-col items-center gap-2.5">
+        <a
+          href="https://www.instagram.com/impressions_corp_gifts?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw=="
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => trackContact('Floating Instagram Button', 'Global Floating UI')}
+          aria-label="Follow on Instagram"
+          title="Instagram @impressions_corp_gifts"
+          className="w-11 h-11 rounded-full bg-white hover:bg-[#F4F9FD] text-[#E1306C] shadow-[0_2px_12px_rgba(0,0,0,0.16)] flex items-center justify-center transition-transform duration-300 hover:scale-110 border border-gray-100"
+        >
+          <Instagram className="w-5 h-5" />
+        </a>
         <a
           href="https://wa.me/917620872092?text=Hello%20Impressions%20Team,%20I%20would%20like%20to%20enquire%20about%20corporate%20gifting%20catalog%20and%20bulk%20pricing."
           target="_blank"
